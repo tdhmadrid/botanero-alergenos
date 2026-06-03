@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botanero Azteca — Alérgenos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Raleway', sans-serif; background: #1a3a2a; color: #f5f0e8; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 40px 20px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: 0.05em; text-align: center; }
+  .sub { color: #e8b85a; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.9rem; text-align: center; }
+  .rule { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 300px; }
+  .line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, #c9973a, transparent); }
+  .diamond { width: 9px; height: 9px; background: #c9973a; transform: rotate(45deg); }
+  .cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 700px; }
+  .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,151,58,0.3); border-radius: 12px; padding: 28px 32px; text-align: center; text-decoration: none; color: #f5f0e8; transition: all 0.2s; flex: 1; min-width: 200px; }
+  .card:hover { background: rgba(201,151,58,0.15); border-color: #c9973a; transform: translateY(-3px); }
+  .card-icon { font-size: 2.4rem; margin-bottom: 12px; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+  .card-desc { font-size: 0.75rem; color: rgba(245,240,232,0.6); letter-spacing: 0.04em; line-height: 1.5; }
+  footer { font-size: 0.7rem; color: rgba(245,240,232,0.3); letter-spacing: 0.1em; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="rule"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+  <h1>BOTANERO AZTECA</h1>
+  <div class="sub">Valdebebas · Madrid</div>
+  <div class="rule"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+
+  <div class="cards">
+    <a href="carta_alergenos_web.html" class="card">
+      <div class="card-icon">🌮</div>
+      <div class="card-title">Carta de Alérgenos</div>
+      <div class="card-desc">Consulta los alérgenos de cada platillo del menú</div>
+    </a>
+    <a href="alergenos_admin.html" class="card">
+      <div class="card-icon">⚙️</div>
+      <div class="card-title">Gestión</div>
+      <div class="card-desc">Panel de administración (solo personal)</div>
+    </a>
+  </div>
+
+  <footer>Reglamento (UE) 1169/2011 · Información sobre alérgenos</footer>
+</body>
+</html>

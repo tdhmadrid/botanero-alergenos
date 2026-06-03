@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión Alérgenos – Botanero Azteca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #1a3a2a;
+  --verde-med: #2d5a3d;
+  --verde-light: #3d7a52;
+  --oro: #c9973a;
+  --oro-light: #e8b85a;
+  --crema: #f5f0e8;
+  --crema-dark: #ede4d0;
+  --rojo: #b03030;
+  --rojo-light: #d94040;
+  --texto: #1a1a1a;
+  --texto-light: #5a5a5a;
+  --blanco: #ffffff;
+  --sombra: 0 4px 24px rgba(26,58,42,0.10);
+  --radio: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Raleway', sans-serif; background: var(--crema); color: var(--texto); min-height: 100vh; }
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--verde);
+  padding: 20px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--crema); letter-spacing: 0.04em; }
+.header-sub { font-size: 0.7rem; color: var(--oro-light); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 2px; }
+.header-actions { display: flex; gap: 10px; }
+
+/* ===== BOTONES ===== */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: 6px; border: none; cursor: pointer;
+  font-family: 'Raleway', sans-serif; font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.18s;
+}
+.btn-oro { background: var(--oro); color: var(--verde); }
+.btn-oro:hover { background: var(--oro-light); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--crema); border: 1.5px solid rgba(201,151,58,0.5); }
+.btn-outline:hover { border-color: var(--oro); color: var(--oro-light); }
+.btn-verde { background: var(--verde-med); color: var(--crema); border: 1.5px solid var(--verde-light); }
+.btn-verde:hover { background: var(--verde-light); }
+.btn-rojo { background: transparent; color: var(--rojo-light); border: 1.5px solid var(--rojo-light); }
+.btn-rojo:hover { background: var(--rojo); color: white; }
+.btn-sm { padding: 6px 12px; font-size: 0.72rem; }
+.btn-icon { padding: 6px 10px; font-size: 1rem; }
+
+/* ===== LAYOUT ===== */
+.container { max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; }
+
+/* ===== TABS ===== */
+.tabs { display: flex; gap: 4px; margin-bottom: 24px; background: var(--verde); border-radius: var(--radio); padding: 5px; width: fit-content; }
+.tab {
+  padding: 9px 20px; border-radius: 7px; border: none; cursor: pointer;
+  font-family: 'Raleway', sans-serif; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,240,232,0.55);
+  background: transparent; transition: all 0.2s;
+}
+.tab.active { background: var(--oro); color: var(--verde); }
+.tab:hover:not(.active) { color: var(--oro-light); }
+
+/* ===== PANEL ===== */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ===== CATEGORÍAS ===== */
+.categorias-grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+
+.sidebar-cats {
+  background: white; border-radius: var(--radio);
+  box-shadow: var(--sombra); overflow: hidden; position: sticky; top: 88px;
+}
+.sidebar-title {
+  background: var(--verde); color: var(--oro-light);
+  padding: 14px 18px; font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+}
+.cat-list { padding: 8px; }
+.cat-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-radius: 7px; cursor: pointer;
+  transition: all 0.15s; margin-bottom: 3px; gap: 8px;
+}
+.cat-item:hover { background: var(--crema); }
+.cat-item.selected { background: var(--crema-dark); }
+.cat-icon { font-size: 1.3rem; flex-shrink: 0; }
+.cat-name { font-weight: 600; font-size: 0.88rem; color: var(--verde); flex: 1; }
+.cat-count {
+  background: var(--verde); color: var(--crema);
+  font-size: 0.65rem; font-weight: 700; padding: 2px 7px;
+  border-radius: 20px; min-width: 22px; text-align: center;
+}
+.add-cat-form { padding: 12px; border-top: 1px solid var(--crema-dark); display: flex; gap: 8px; }
+.add-cat-form input { flex: 1; }
+
+/* ===== PLATILLOS PANEL ===== */
+.platillos-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.platillos-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--verde); }
+
+.platillos-grid { display: flex; flex-direction: column; gap: 10px; }
+
+.platillo-card {
+  background: white; border-radius: var(--radio);
+  box-shadow: var(--sombra); overflow: hidden;
+  border-left: 4px solid var(--oro);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.platillo-card:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(26,58,42,0.13); }
+
+.platillo-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; cursor: pointer;
+}
+.platillo-nombre { font-weight: 700; font-size: 0.95rem; color: var(--verde); }
+.platillo-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.alergen-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: var(--crema); border: 1px solid var(--crema-dark);
+  border-radius: 20px; padding: 2px 8px; font-size: 0.64rem; font-weight: 600;
+  color: var(--texto-light); letter-spacing: 0.03em;
+}
+.alergen-chip.contiene { background: #fde8e8; border-color: #f0b0b0; color: var(--rojo); }
+.alergen-chip.puede { background: #fef3e0; border-color: #f0d080; color: #8a6000; }
+.platillo-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.platillo-edit {
+  padding: 14px 16px; border-top: 1px solid var(--crema-dark);
+  background: #fafaf8; display: none;
+}
+.platillo-edit.open { display: block; }
+
+/* ===== FORM ===== */
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-light); margin-bottom: 6px; }
+.form-input {
+  width: 100%; padding: 9px 12px; border: 1.5px solid var(--crema-dark);
+  border-radius: 6px; font-family: 'Raleway', sans-serif; font-size: 0.88rem;
+  background: white; color: var(--texto); transition: border-color 0.15s;
+}
+.form-input:focus { outline: none; border-color: var(--oro); }
+.form-select { appearance: none; cursor: pointer; }
+
+/* ===== GRID ALERGENOS ===== */
+.alergenos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.alergen-toggle {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 10px 8px; border-radius: 8px; border: 2px solid var(--crema-dark);
+  cursor: pointer; transition: all 0.15s; background: white; text-align: center;
+  position: relative;
+}
+.alergen-toggle:hover { border-color: var(--oro); }
+.alergen-toggle .icon { font-size: 1.6rem; }
+.alergen-toggle .nombre { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-light); }
+.alergen-toggle .estado-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 20px; }
+
+.alergen-toggle.off .estado-label { background: var(--crema); color: #aaa; }
+.alergen-toggle.contiene { border-color: var(--rojo); background: #fff5f5; }
+.alergen-toggle.contiene .estado-label { background: var(--rojo); color: white; }
+.alergen-toggle.contiene .nombre { color: var(--rojo); }
+.alergen-toggle.puede { border-color: var(--oro); background: #fffbf0; }
+.alergen-toggle.puede .estado-label { background: var(--oro); color: white; }
+.alergen-toggle.puede .nombre { color: #8a6000; }
+
+/* ===== MODAL NUEVO PLATILLO ===== */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: none; align-items: center; justify-content: center; z-index: 200;
+  backdrop-filter: blur(3px);
+}
+.overlay.open { display: flex; }
+.modal {
+  background: white; border-radius: 14px; width: 90%; max-width: 640px;
+  max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header {
+  background: var(--verde); padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0;
+}
+.modal-header h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--crema); }
+.modal-body { padding: 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--crema-dark); display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ===== VISTA PREVIA ===== */
+.preview-panel { background: white; border-radius: var(--radio); box-shadow: var(--sombra); overflow: hidden; }
+.preview-header { background: var(--verde); padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; }
+.preview-header h3 { font-family: 'Playfair Display', serif; color: var(--crema); font-size: 1.1rem; }
+
+.preview-seccion { padding: 20px 22px; border-bottom: 1px solid var(--crema-dark); }
+.preview-seccion:last-child { border-bottom: none; }
+.preview-seccion-title {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--verde); padding-bottom: 8px; border-bottom: 2px solid var(--oro);
+  margin-bottom: 12px;
+}
+.preview-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.preview-table thead tr { background: var(--verde); color: var(--crema); }
+.preview-table thead th { padding: 8px 5px; font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
+.preview-table thead th:first-child { text-align: left; padding-left: 12px; min-width: 120px; }
+.preview-table tbody tr { border-bottom: 1px solid var(--crema-dark); }
+.preview-table tbody tr:nth-child(even) { background: #faf8f4; }
+.preview-table tbody td { padding: 8px 5px; text-align: center; border-right: 1px solid var(--crema-dark); }
+.preview-table tbody td:first-child { text-align: left; padding-left: 12px; font-weight: 600; color: var(--verde); border-right: 2px solid var(--crema-dark); }
+.preview-table tbody td:last-child { border-right: none; }
+.p-si { color: var(--rojo); font-weight: 700; font-size: 1rem; }
+.p-puede { color: var(--oro); font-weight: 700; font-size: 0.9rem; }
+.p-no { color: #ccc; }
+
+/* ===== EMPTY STATE ===== */
+.empty-state { text-align: center; padding: 40px 20px; color: var(--texto-light); }
+.empty-state .icon { font-size: 3rem; margin-bottom: 10px; opacity: 0.4; }
+.empty-state p { font-size: 0.88rem; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--verde); color: var(--crema); padding: 12px 24px;
+  border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25); z-index: 300;
+  opacity: 0; transition: all 0.3s; pointer-events: none;
+  border-left: 3px solid var(--oro);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== PRINT ===== */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, .tabs, .sidebar-cats, .platillos-header .btn, .btn-imprimir,
+  .platillo-actions, .add-cat-form, .panel:not(#panel-preview),
+  .platillos-header button, .preview-header .btn { display: none !important; }
+  #panel-preview { display: block !important; }
+  .preview-panel { box-shadow: none; }
+  .preview-seccion { page-break-inside: avoid; page-break-after: always; padding: 20px 28px; }
+  .preview-seccion:last-child { page-break-after: avoid; }
+}
+
+@media (max-width: 700px) {
+  .categorias-grid { grid-template-columns: 1fr; }
+  .sidebar-cats { position: static; }
+  .alergenos-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div>
+      <h1>BOTANERO AZTECA</h1>
+      <div class="header-sub">Gestión de Alérgenos</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-outline" onclick="exportarJSON()">💾 Backup JSON</button>
+    <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📂 Importar</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)">
+    <button class="btn btn-outline" onclick="exportarHTML()">🌐 Exportar Web</button>
+    <button class="btn btn-oro" onclick="window.print()">🖨 Imprimir PDF</button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="cambiarTab('platillos')">🍽 Platillos</button>
+    <button class="tab" onclick="cambiarTab('preview')">👁 Vista Previa</button>
+  </div>
+
+  <!-- PANEL PLATILLOS -->
+  <div id="panel-platillos" class="panel active">
+    <div class="categorias-grid">
+      <!-- Sidebar categorías -->
+      <div class="sidebar-cats">
+        <div class="sidebar-title">📂 Categorías</div>
+        <div class="cat-list" id="catList"></div>
+        <div class="add-cat-form">
+          <input class="form-input" id="nuevaCatInput" placeholder="Nueva categoría..." onkeydown="if(event.key==='Enter') agregarCategoria()">
+          <button class="btn btn-oro btn-sm" onclick="agregarCategoria()">＋</button>
+        </div>
+      </div>
+
+      <!-- Panel platillos -->
+      <div>
+        <div class="platillos-header">
+          <div>
+            <h2 id="catTituloActual">Todos los platillos</h2>
+            <div style="font-size:0.75rem;color:var(--texto-light);margin-top:2px" id="catSubtitulo"></div>
+          </div>
+          <button class="btn btn-oro" onclick="abrirModalNuevo()">＋ Agregar platillo</button>
+        </div>
+        <div class="platillos-grid" id="platillosGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL VISTA PREVIA -->
+  <div id="panel-preview" class="panel">
+    <div class="preview-panel" id="previewContent"></div>
+  </div>
+</div>
+
+<!-- MODAL NUEVO/EDITAR PLATILLO -->
+<div class="overlay" id="modalOverlay" onclick="if(event.target===this) cerrarModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitulo">Nuevo Platillo</h3>
+      <button class="btn btn-icon btn-outline" onclick="cerrarModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Nombre del platillo</label>
+        <input class="form-input" id="modalNombre" placeholder="Ej: Tacos de Pastor">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Categoría</label>
+        <select class="form-input form-select" id="modalCategoria"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nota adicional (opcional)</label>
+        <input class="form-input" id="modalNota" placeholder="Ej: Libre de alérgenos">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Alérgenos — clic para cambiar estado</label>
+        <div class="alergenos-grid" id="modalAlergenos"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" style="color:var(--texto-light);border-color:var(--crema-dark)" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn btn-oro" onclick="guardarPlatillo()">Guardar platillo</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATOS =====
+const ALERGENOS = [
+  { id: 'gluten',    icon: '🌾', nombre: 'Gluten' },
+  { id: 'huevo',     icon: '🥚', nombre: 'Huevo' },
+  { id: 'lacteos',   icon: '🥛', nombre: 'Lácteos' },
+  { id: 'pescado',   icon: '🐟', nombre: 'Pescado' },
+  { id: 'marisco',   icon: '🦐', nombre: 'Marisco' },
+  { id: 'soja',      icon: '🫘', nombre: 'Soja' },
+  { id: 'mostaza',   icon: '🌱', nombre: 'Mostaza' },
+  { id: 'apio',      icon: '🌿', nombre: 'Apio' },
+  { id: 'cascara',   icon: '🌰', nombre: 'Fr. Cáscara' },
+  { id: 'cacahuete', icon: '🥜', nombre: 'Cacahuetes' },
+  { id: 'sesamo',    icon: '🌻', nombre: 'Sésamo' },
+  { id: 'sulfitos',  icon: '🍷', nombre: 'Sulfitos' },
+  { id: 'moluscos',  icon: '🐚', nombre: 'Moluscos' },
+  { id: 'altramuz',  icon: '🟣', nombre: 'Altramuces' },
+];
+
+const CATS_DEFAULT = [
+  { id: 'entrantes',  nombre: 'Entrantes',   icon: '🌮' },
+  { id: 'guisos',     nombre: 'Guisos',      icon: '🍲' },
+  { id: 'principales',nombre: 'Principales', icon: '🌯' },
+  { id: 'postres',    nombre: 'Postres',      icon: '🍮' },
+];
+
+const PLATILLOS_DEFAULT = [
+  { id: 1, nombre: 'Nachos', cat: 'entrantes', nota: '', alergenos: { lacteos: 'contiene', gluten: 'puede' } },
+  { id: 2, nombre: 'Papas especiales / Tequeños / Tenders / Sampler', cat: 'entrantes', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene', soja:'contiene', mostaza:'contiene', apio:'contiene' } },
+  { id: 3, nombre: 'Alitas Barbacoa', cat: 'entrantes', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene', soja:'contiene', mostaza:'contiene', apio:'contiene' } },
+  { id: 4, nombre: 'Alitas Hot', cat: 'entrantes', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene', soja:'contiene', mostaza:'contiene', apio:'contiene' } },
+  { id: 5, nombre: 'Alitas Miel Mostaza', cat: 'entrantes', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene', soja:'contiene', mostaza:'contiene', apio:'contiene' } },
+  { id: 6, nombre: 'Molcajete', cat: 'entrantes', nota: '', alergenos: { lacteos:'contiene' } },
+  { id: 7, nombre: 'Molcajete con Torresnos', cat: 'entrantes', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene', soja:'contiene', mostaza:'contiene', apio:'contiene' } },
+  { id: 8, nombre: 'Choriqueso', cat: 'entrantes', nota: '', alergenos: { gluten:'contiene', lacteos:'contiene' } },
+  { id: 9, nombre: 'Molletes / Jamón / Bacon', cat: 'guisos', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene', soja:'contiene', cascara:'contiene' } },
+  { id: 10, nombre: 'Alambre de Pollo / Res', cat: 'guisos', nota: '', alergenos: { gluten:'contiene', lacteos:'contiene', pescado:'contiene', soja:'contiene' } },
+  { id: 11, nombre: 'Birria', cat: 'guisos', nota: '', alergenos: { gluten:'puede' } },
+  { id: 12, nombre: 'Campechano', cat: 'guisos', nota: '', alergenos: { gluten:'puede', pescado:'puede', soja:'puede' } },
+  { id: 13, nombre: 'Carnitas', cat: 'guisos', nota: '', alergenos: { gluten:'puede' } },
+  { id: 14, nombre: 'Cochinita Pibil', cat: 'guisos', nota: '', alergenos: { gluten:'puede' } },
+  { id: 15, nombre: 'Papas con Chorizo', cat: 'guisos', nota: 'Libre de alérgenos', alergenos: {} },
+  { id: 16, nombre: 'Pastor en Cazuela', cat: 'guisos', nota: '', alergenos: { gluten:'puede' } },
+  { id: 17, nombre: 'Pollo en Chipotle', cat: 'guisos', nota: '', alergenos: { gluten:'puede', huevo:'puede', lacteos:'contiene', pescado:'puede', soja:'puede' } },
+  { id: 18, nombre: 'Tinga de Pollo', cat: 'guisos', nota: 'Libre de alérgenos', alergenos: {} },
+  { id: 19, nombre: 'Rajas con Crema', cat: 'guisos', nota: '', alergenos: { lacteos:'contiene' } },
+  { id: 20, nombre: 'Flautas Pollo / Res', cat: 'principales', nota: '', alergenos: { gluten:'contiene', lacteos:'contiene' } },
+  { id: 21, nombre: 'Quesabirria', cat: 'principales', nota: '', alergenos: { gluten:'contiene', lacteos:'contiene' } },
+  { id: 22, nombre: 'Enchiladas', cat: 'principales', nota: '', alergenos: { gluten:'contiene', lacteos:'contiene' } },
+  { id: 23, nombre: 'Chilaquiles', cat: 'principales', nota: '', alergenos: { lacteos:'contiene' } },
+  { id: 24, nombre: 'Quesadillas', cat: 'principales', nota: '+ alérgenos del guiso elegido', alergenos: { gluten:'contiene', lacteos:'contiene' } },
+  { id: 25, nombre: 'Secreto Azteca', cat: 'principales', nota: '', alergenos: { gluten:'contiene', lacteos:'contiene', pescado:'contiene', soja:'contiene' } },
+  { id: 26, nombre: 'Gobernador', cat: 'principales', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene', pescado:'contiene', marisco:'contiene', soja:'contiene' } },
+  { id: 27, nombre: 'Torta', cat: 'principales', nota: '+ alérgenos del guiso elegido', alergenos: { gluten:'contiene' } },
+  { id: 28, nombre: 'Burrito', cat: 'principales', nota: '+ alérgenos del guiso elegido', alergenos: { gluten:'contiene', lacteos:'contiene' } },
+  { id: 29, nombre: 'Tarta 3 Leches', cat: 'postres', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene' } },
+  { id: 30, nombre: 'Tarta de Queso', cat: 'postres', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', lacteos:'contiene', soja:'contiene', mostaza:'contiene' } },
+  { id: 31, nombre: 'Pan de Elote', cat: 'postres', nota: '', alergenos: { huevo:'contiene' } },
+  { id: 32, nombre: 'Coulant', cat: 'postres', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', soja:'contiene', cascara:'contiene' } },
+  { id: 33, nombre: 'Helado Vainilla / Chocolate', cat: 'postres', nota: '', alergenos: { gluten:'contiene', huevo:'contiene', soja:'contiene', cacahuete:'contiene', cascara:'contiene' } },
+  { id: 34, nombre: 'Helado Dulce de Leche', cat: 'postres', nota: '', alergenos: { lacteos:'contiene', soja:'contiene' } },
+  { id: 35, nombre: 'Arroz con Leche', cat: 'postres', nota: '', alergenos: { lacteos:'contiene' } },
+];
+
+// ===== ESTADO =====
+let categorias = JSON.parse(localStorage.getItem('ba_categorias')) || CATS_DEFAULT.map(c => ({...c}));
+let platillos  = JSON.parse(localStorage.getItem('ba_platillos'))  || PLATILLOS_DEFAULT.map(p => ({...p}));
+let catSeleccionada = 'all';
+let editandoId = null;
+let modalAlergenos = {}; // estado temporal en modal
+let nextId = Math.max(...platillos.map(p => p.id), 0) + 1;
+
+function guardar() {
+  localStorage.setItem('ba_categorias', JSON.stringify(categorias));
+  localStorage.setItem('ba_platillos', JSON.stringify(platillos));
+}
+
+// ===== RENDER CATEGORÍAS =====
+function renderCats() {
+  const list = document.getElementById('catList');
+  list.innerHTML = '';
+
+  // "Todos"
+  const todos = document.createElement('div');
+  todos.className = 'cat-item' + (catSeleccionada === 'all' ? ' selected' : '');
+  todos.innerHTML = `<span class="cat-icon">📋</span><span class="cat-name">Todos los platillos</span><span class="cat-count">${platillos.length}</span>`;
+  todos.onclick = () => { catSeleccionada = 'all'; renderCats(); renderPlatillos(); };
+  list.appendChild(todos);
+
+  categorias.forEach(cat => {
+    const count = platillos.filter(p => p.cat === cat.id).length;
+    const div = document.createElement('div');
+    div.className = 'cat-item' + (catSeleccionada === cat.id ? ' selected' : '');
+    div.innerHTML = `
+      <span class="cat-icon">${cat.icon}</span>
+      <span class="cat-name">${cat.nombre}</span>
+      <span class="cat-count">${count}</span>
+    `;
+    div.onclick = () => { catSeleccionada = cat.id; renderCats(); renderPlatillos(); };
+    list.appendChild(div);
+  });
+}
+
+// ===== RENDER PLATILLOS =====
+function renderPlatillos() {
+  const grid = document.getElementById('platillosGrid');
+  const tit  = document.getElementById('catTituloActual');
+  const sub  = document.getElementById('catSubtitulo');
+
+  const lista = catSeleccionada === 'all'
+    ? platillos
+    : platillos.filter(p => p.cat === catSeleccionada);
+
+  if (catSeleccionada === 'all') {
+    tit.textContent = 'Todos los platillos';
+    sub.textContent = `${platillos.length} platillos en ${categorias.length} categorías`;
+  } else {
+    const cat = categorias.find(c => c.id === catSeleccionada);
+    tit.textContent = cat ? `${cat.icon} ${cat.nombre}` : '';
+    sub.textContent = `${lista.length} platillos`;
+  }
+
+  if (lista.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">🍽</div><p>No hay platillos en esta categoría.<br>¡Agrega el primero!</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = lista.map(p => {
+    const chips = Object.entries(p.alergenos).map(([id, estado]) => {
+      const a = ALERGENOS.find(a => a.id === id);
+      if (!a) return '';
+      return `<span class="alergen-chip ${estado}">${a.icon} ${a.nombre}</span>`;
+    }).join('');
+
+    return `
+    <div class="platillo-card" id="card-${p.id}">
+      <div class="platillo-header">
+        <div style="flex:1">
+          <div class="platillo-nombre">${p.nombre}${p.nota ? ` <span style="font-size:0.72rem;font-weight:400;color:var(--texto-light);font-style:italic">· ${p.nota}</span>` : ''}</div>
+          <div class="platillo-badges">${chips || '<span class="alergen-chip" style="color:#aaa">Sin alérgenos</span>'}</div>
+        </div>
+        <div class="platillo-actions">
+          <button class="btn btn-verde btn-sm" onclick="editarPlatillo(${p.id})">✏ Editar</button>
+          <button class="btn btn-rojo btn-sm" onclick="eliminarPlatillo(${p.id})">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== MODAL NUEVO =====
+function abrirModalNuevo() {
+  editandoId = null;
+  modalAlergenos = {};
+  document.getElementById('modalTitulo').textContent = 'Nuevo Platillo';
+  document.getElementById('modalNombre').value = '';
+  document.getElementById('modalNota').value = '';
+  rellenarSelectCat('modalCategoria', catSeleccionada !== 'all' ? catSeleccionada : categorias[0]?.id);
+  renderModalAlergenos();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modalNombre').focus();
+}
+
+function editarPlatillo(id) {
+  const p = platillos.find(x => x.id === id);
+  if (!p) return;
+  editandoId = id;
+  modalAlergenos = { ...p.alergenos };
+  document.getElementById('modalTitulo').textContent = 'Editar Platillo';
+  document.getElementById('modalNombre').value = p.nombre;
+  document.getElementById('modalNota').value = p.nota || '';
+  rellenarSelectCat('modalCategoria', p.cat);
+  renderModalAlergenos();
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function cerrarModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function rellenarSelectCat(selectId, valorActual) {
+  const sel = document.getElementById(selectId);
+  sel.innerHTML = categorias.map(c => `<option value="${c.id}" ${c.id === valorActual ? 'selected' : ''}>${c.icon} ${c.nombre}</option>`).join('');
+}
+
+function renderModalAlergenos() {
+  const grid = document.getElementById('modalAlergenos');
+  grid.innerHTML = ALERGENOS.map(a => {
+    const estado = modalAlergenos[a.id] || 'off';
+    const labels = { off: 'No aplica', contiene: 'Contiene', puede: 'Puede contener' };
+    return `
+    <div class="alergen-toggle ${estado}" id="toggle-${a.id}" onclick="ciclarAlergeno('${a.id}')">
+      <span class="icon">${a.icon}</span>
+      <span class="nombre">${a.nombre}</span>
+      <span class="estado-label">${labels[estado]}</span>
+    </div>`;
+  }).join('');
+}
+
+function ciclarAlergeno(id) {
+  const ciclo = { off: 'contiene', contiene: 'puede', puede: 'off' };
+  const actual = modalAlergenos[id] || 'off';
+  const nuevo = ciclo[actual];
+  if (nuevo === 'off') delete modalAlergenos[id];
+  else modalAlergenos[id] = nuevo;
+
+  const labels = { off: 'No aplica', contiene: 'Contiene', puede: 'Puede contener' };
+  const a = ALERGENOS.find(x => x.id === id);
+  const toggle = document.getElementById(`toggle-${id}`);
+  toggle.className = `alergen-toggle ${nuevo}`;
+  toggle.querySelector('.estado-label').textContent = labels[nuevo];
+}
+
+function guardarPlatillo() {
+  const nombre = document.getElementById('modalNombre').value.trim();
+  const cat    = document.getElementById('modalCategoria').value;
+  const nota   = document.getElementById('modalNota').value.trim();
+
+  if (!nombre) { toast('⚠ Escribe el nombre del platillo'); return; }
+  if (!cat)    { toast('⚠ Selecciona una categoría'); return; }
+
+  if (editandoId !== null) {
+    const idx = platillos.findIndex(p => p.id === editandoId);
+    platillos[idx] = { ...platillos[idx], nombre, cat, nota, alergenos: { ...modalAlergenos } };
+    toast('✓ Platillo actualizado');
+  } else {
+    platillos.push({ id: nextId++, nombre, cat, nota, alergenos: { ...modalAlergenos } });
+    toast('✓ Platillo agregado');
+  }
+
+  guardar();
+  cerrarModal();
+  renderCats();
+  renderPlatillos();
+  renderPreview();
+}
+
+function eliminarPlatillo(id) {
+  if (!confirm('¿Eliminar este platillo?')) return;
+  platillos = platillos.filter(p => p.id !== id);
+  guardar();
+  renderCats();
+  renderPlatillos();
+  renderPreview();
+  toast('🗑 Platillo eliminado');
+}
+
+// ===== CATEGORÍAS =====
+function agregarCategoria() {
+  const input = document.getElementById('nuevaCatInput');
+  const nombre = input.value.trim();
+  if (!nombre) return;
+  const id = nombre.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+  if (categorias.find(c => c.id === id)) { toast('⚠ Ya existe esa categoría'); return; }
+  const iconos = ['🍜','🥗','🥘','🍱','🥙','🫔','🍤','🥞','🍩'];
+  const icon = iconos[Math.floor(Math.random() * iconos.length)];
+  categorias.push({ id, nombre, icon });
+  input.value = '';
+  guardar();
+  renderCats();
+  toast(`✓ Categoría "${nombre}" creada`);
+}
+
+// ===== VISTA PREVIA =====
+function renderPreview() {
+  const content = document.getElementById('previewContent');
+
+  // Columnas: solo los alérgenos que aparecen en algún platillo
+  const usados = new Set();
+  platillos.forEach(p => Object.keys(p.alergenos).forEach(k => usados.add(k)));
+  const cols = ALERGENOS.filter(a => usados.has(a.id));
+
+  let html = `<div class="preview-header"><h3>Vista Previa — Carta de Alérgenos</h3><span style="font-size:0.72rem;color:var(--oro-light);letter-spacing:0.1em">BOTANERO AZTECA · VALDEBEBAS</span></div>`;
+
+  categorias.forEach(cat => {
+    const lista = platillos.filter(p => p.cat === cat.id);
+    if (lista.length === 0) return;
+
+    html += `<div class="preview-seccion">
+      <div class="preview-seccion-title"><span>${cat.icon}</span> ${cat.nombre}</div>
+      <table class="preview-table">
+        <thead><tr>
+          <th>Plato</th>
+          ${cols.map(a => `<th>${a.icon}<br>${a.nombre}</th>`).join('')}
+        </tr></thead>
+        <tbody>
+          ${lista.map(p => `
+          <tr>
+            <td>${p.nombre}${p.nota ? `<br><span style="font-size:0.65rem;font-style:italic;color:var(--texto-light)">${p.nota}</span>` : ''}</td>
+            ${cols.map(a => {
+              const e = p.alergenos[a.id];
+              if (e === 'contiene') return `<td><span class="p-si">●</span></td>`;
+              if (e === 'puede')    return `<td><span class="p-puede">◑</span></td>`;
+              return `<td><span class="p-no">—</span></td>`;
+            }).join('')}
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <div class="ind-leyenda" style="margin-top:10px;font-size:0.72rem;color:var(--texto-light);display:flex;gap:16px">
+        <span><span class="p-si">●</span> Contiene</span>
+        <span><span class="p-puede">◑</span> Puede contener</span>
+        <span><span class="p-no">—</span> No contiene</span>
+      </div>
+    </div>`;
+  });
+
+  if (html === `<div class="preview-header"><h3>Vista Previa — Carta de Alérgenos</h3><span style="font-size:0.72rem;color:var(--oro-light);letter-spacing:0.1em">BOTANERO AZTECA · VALDEBEBAS</span></div>`) {
+    html += `<div class="empty-state"><div class="icon">📋</div><p>Agrega platillos para ver la vista previa</p></div>`;
+  }
+
+  content.innerHTML = html;
+}
+
+// ===== TABS =====
+function cambiarTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(`panel-${tab}`).classList.add('active');
+  if (tab === 'preview') renderPreview();
+}
+
+// ===== EXPORT / IMPORT =====
+function exportarJSON() {
+  const data = { categorias, platillos };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'alergenos_botanero.json';
+  a.click();
+  toast('✓ Datos exportados');
+}
+
+function importarJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.categorias && data.platillos) {
+        categorias = data.categorias;
+        platillos  = data.platillos;
+        nextId = Math.max(...platillos.map(p => p.id), 0) + 1;
+        guardar();
+        renderCats();
+        renderPlatillos();
+        toast('✓ Datos importados correctamente');
+      }
+    } catch { toast('⚠ Error al importar el archivo'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+
+// ===== EXPORTAR HTML PARA WEB =====
+function exportarHTML() {
+  const usados = new Set();
+  platillos.forEach(p => Object.keys(p.alergenos).forEach(k => usados.add(k)));
+  const cols = ALERGENOS.filter(a => usados.has(a.id));
+  const fecha = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  let seccionesHTML = '';
+  categorias.forEach(cat => {
+    const lista = platillos.filter(p => p.cat === cat.id);
+    if (lista.length === 0) return;
+    seccionesHTML += `
+    <section class="seccion" id="${cat.id}">
+      <div class="seccion-header">
+        <span class="seccion-icon">${cat.icon}</span>
+        <h2>${cat.nombre}</h2>
+      </div>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="th-plato">Plato</th>
+              ${cols.map(a => `<th title="${a.nombre}">${a.icon}<br><span>${a.nombre}</span></th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${lista.map(p => `
+            <tr>
+              <td class="td-plato">
+                <strong>${p.nombre}</strong>
+                ${p.nota ? `<small>${p.nota}</small>` : ''}
+              </td>
+              ${cols.map(a => {
+                const e = p.alergenos[a.id];
+                if (e === 'contiene') return `<td><span class="dot si" title="Contiene ${a.nombre}">●</span></td>`;
+                if (e === 'puede')    return `<td><span class="dot puede" title="Puede contener ${a.nombre}">◑</span></td>`;
+                return `<td><span class="dot no">—</span></td>`;
+              }).join('')}
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="leyenda-inline">
+        <span><span class="dot si">●</span> Contiene</span>
+        <span><span class="dot puede">◑</span> Puede contener</span>
+        <span><span class="dot no">—</span> No contiene</span>
+      </div>
+    </section>`;
+  });
+
+  // Nav de categorías
+  const navHTML = categorias
+    .filter(cat => platillos.some(p => p.cat === cat.id))
+    .map(cat => `<a href="#${cat.id}" class="nav-link">${cat.icon} ${cat.nombre}</a>`)
+    .join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de Alérgenos — Botanero Azteca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a3a2a; --verde-med: #2d5a3d; --oro: #c9973a; --oro-light: #e8b85a;
+    --crema: #f5f0e8; --crema-dark: #ede4d0; --rojo: #b03030; --texto: #1a1a1a; --texto-light: #5a5a5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Raleway', sans-serif; background: var(--crema); color: var(--texto); }
+
+  /* HERO */
+  .hero {
+    background: var(--verde); color: var(--crema);
+    text-align: center; padding: 70px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,151,58,0.04) 40px, rgba(201,151,58,0.04) 42px);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; letter-spacing: 0.05em; }
+  .hero-sub { color: var(--oro-light); font-size: clamp(0.9rem, 2vw, 1.1rem); letter-spacing: 0.28em; text-transform: uppercase; margin: 10px 0 20px; font-family: 'Playfair Display', serif; }
+  .hero-rule { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 12px auto; max-width: 400px; }
+  .hero-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--oro), transparent); }
+  .hero-diamond { width: 9px; height: 9px; background: var(--oro); transform: rotate(45deg); }
+  .hero-legal { font-size: 0.75rem; color: rgba(245,240,232,0.55); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 18px; }
+  .hero-fecha { font-size: 0.72rem; color: rgba(245,240,232,0.4); margin-top: 6px; }
+
+  /* 14 ALERGENOS BANDA */
+  .banda-14 { background: var(--verde-med); padding: 22px 24px; }
+  .banda-title { font-family: 'Playfair Display', serif; font-size: 0.82rem; color: var(--oro-light); letter-spacing: 0.22em; text-transform: uppercase; text-align: center; margin-bottom: 14px; }
+  .banda-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 960px; margin: 0 auto; }
+  .badge { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); border: 1px solid rgba(201,151,58,0.25); border-radius: 5px; padding: 5px 10px; white-space: nowrap; }
+  .badge .bi { font-size: 1.1rem; }
+  .badge .bl { font-size: 0.63rem; font-weight: 600; color: var(--crema); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* NAV STICKY */
+  .nav-cat { background: white; border-bottom: 2px solid var(--crema-dark); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .nav-inner { display: flex; overflow-x: auto; gap: 0; max-width: 1100px; margin: 0 auto; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-link { display: flex; align-items: center; gap: 6px; padding: 14px 20px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-light); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.18s; }
+  .nav-link:hover { color: var(--verde); border-bottom-color: var(--oro); }
+
+  /* SECCIONES */
+  .main { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px; }
+  .seccion { margin-top: 48px; }
+  .seccion-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--oro); }
+  .seccion-icon { font-size: 1.6rem; }
+  .seccion h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--verde); }
+
+  /* TABLA */
+  .tabla-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 16px rgba(26,58,42,0.08); }
+  table { width: 100%; border-collapse: collapse; background: white; min-width: 600px; }
+  thead tr { background: var(--verde); color: var(--crema); }
+  thead th { padding: 10px 6px; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); line-height: 1.3; }
+  thead th.th-plato { text-align: left; padding-left: 16px; min-width: 180px; font-size: 0.62rem; }
+  thead th span { display: block; }
+  tbody tr { border-bottom: 1px solid var(--crema-dark); transition: background 0.12s; }
+  tbody tr:hover { background: var(--crema); }
+  tbody tr:nth-child(even) { background: #faf8f4; }
+  tbody tr:nth-child(even):hover { background: var(--crema); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 11px 6px; text-align: center; border-right: 1px solid var(--crema-dark); vertical-align: middle; }
+  tbody td:last-child { border-right: none; }
+  tbody td.td-plato { text-align: left; padding-left: 16px; border-right: 2px solid var(--crema-dark); }
+  tbody td.td-plato strong { display: block; font-weight: 700; font-size: 0.88rem; color: var(--verde); }
+  tbody td.td-plato small { display: block; font-size: 0.68rem; color: var(--texto-light); font-style: italic; margin-top: 2px; }
+
+  /* DOTS */
+  .dot { font-size: 1rem; font-weight: 700; }
+  .dot.si { color: var(--rojo); font-size: 1.1rem; }
+  .dot.puede { color: var(--oro); }
+  .dot.no { color: #ccc; }
+
+  .leyenda-inline { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: 0.74rem; color: var(--texto-light); }
+  .leyenda-inline span { display: flex; align-items: center; gap: 5px; }
+
+  /* NOTA LEGAL */
+  .nota-legal { background: var(--verde); color: rgba(245,240,232,0.8); padding: 24px 28px; font-size: 0.76rem; line-height: 1.8; text-align: center; margin: 48px 0 0; border-radius: 10px; }
+  .nota-legal strong { color: var(--oro-light); }
+
+  /* FOOTER */
+  footer { background: var(--verde); color: rgba(245,240,232,0.5); text-align: center; padding: 24px; font-size: 0.72rem; letter-spacing: 0.08em; margin-top: 0; }
+  footer strong { color: var(--oro-light); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 16px 40px; }
+    .nav-link { padding: 12px 14px; font-size: 0.7rem; }
+    .main { padding: 0 12px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-rule"><div class="hero-line"></div><div class="hero-diamond"></div><div class="hero-line"></div></div>
+    <h1>BOTANERO AZTECA</h1>
+    <div class="hero-sub">Valdebebas · Madrid</div>
+    <div class="hero-rule"><div class="hero-line"></div><div class="hero-diamond"></div><div class="hero-line"></div></div>
+    <div class="hero-legal">Carta de Alérgenos — Reglamento (UE) 1169/2011</div>
+    <div class="hero-fecha">Actualizada: ${fecha}</div>
+  </div>
+</header>
+
+<div class="banda-14">
+  <div class="banda-title">Los 14 alérgenos de declaración obligatoria</div>
+  <div class="banda-grid">
+    <div class="badge"><span class="bi">🌾</span><span class="bl">Gluten</span></div>
+    <div class="badge"><span class="bi">🦐</span><span class="bl">Crustáceos</span></div>
+    <div class="badge"><span class="bi">🥚</span><span class="bl">Huevo</span></div>
+    <div class="badge"><span class="bi">🐟</span><span class="bl">Pescado</span></div>
+    <div class="badge"><span class="bi">🥜</span><span class="bl">Cacahuetes</span></div>
+    <div class="badge"><span class="bi">🫘</span><span class="bl">Soja</span></div>
+    <div class="badge"><span class="bi">🥛</span><span class="bl">Lácteos</span></div>
+    <div class="badge"><span class="bi">🌰</span><span class="bl">Frutos de cáscara</span></div>
+    <div class="badge"><span class="bi">🌿</span><span class="bl">Apio</span></div>
+    <div class="badge"><span class="bi">🌱</span><span class="bl">Mostaza</span></div>
+    <div class="badge"><span class="bi">🌻</span><span class="bl">Sésamo</span></div>
+    <div class="badge"><span class="bi">🍷</span><span class="bl">Sulfitos</span></div>
+    <div class="badge"><span class="bi">🐚</span><span class="bl">Moluscos</span></div>
+    <div class="badge"><span class="bi">🟣</span><span class="bl">Altramuces</span></div>
+  </div>
+</div>
+
+<nav class="nav-cat">
+  <div class="nav-inner">${navHTML}</div>
+</nav>
+
+<main class="main">
+  ${seccionesHTML}
+  <div class="nota-legal">
+    <strong>Información importante sobre alérgenos</strong><br>
+    Esta carta ha sido elaborada conforme al <strong>Reglamento (UE) nº 1169/2011</strong> sobre información alimentaria.
+    Aunque ponemos el máximo cuidado en evitar la contaminación cruzada, nuestros platos se elaboran en cocinas
+    donde se trabaja con los 14 alérgenos de declaración obligatoria.<br>
+    Si usted padece una alergia o intolerancia alimentaria grave, <strong>informe a nuestro personal antes de realizar su pedido</strong>.
+  </div>
+</main>
+
+<footer>
+  <strong>BOTANERO AZTECA</strong> · Valdebebas, Madrid · Carta actualizada: ${fecha}
+</footer>
+
+</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'carta_alergenos_web.html';
+  a.click();
+  toast('🌐 HTML para web exportado correctamente');
+}
+
+// ===== TOAST =====
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ===== INIT =====
+renderCats();
+renderPlatillos();
+</script>
+</body>
+</html>

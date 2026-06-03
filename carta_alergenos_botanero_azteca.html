@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de Alérgenos – Botanero Azteca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a3a2a;
+    --verde-med: #2d5a3d;
+    --oro: #c9973a;
+    --oro-light: #e8b85a;
+    --crema: #f5f0e8;
+    --crema-dark: #ede4d0;
+    --rojo: #b03030;
+    --texto: #1a1a1a;
+    --texto-light: #4a4a4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Raleway', sans-serif; background: var(--crema); color: var(--texto); }
+
+  /* ===================== PANTALLA ===================== */
+  .pagina {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    background: white;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* --- PORTADA --- */
+  .portada {
+    background: var(--verde);
+    color: var(--crema);
+    text-align: center;
+    padding: 70px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .portada::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,151,58,0.04) 40px, rgba(201,151,58,0.04) 42px);
+  }
+  .portada-inner { position: relative; z-index: 1; }
+  .portada h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: var(--crema);
+    line-height: 1.1;
+  }
+  .portada h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 400;
+    color: var(--oro-light);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 10px;
+    margin-bottom: 22px;
+  }
+  .portada-sub {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.65);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 18px;
+  }
+  .aztec-border { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 12px 0; }
+  .aztec-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--oro), transparent); max-width: 220px; }
+  .aztec-diamond { width: 10px; height: 10px; background: var(--oro); transform: rotate(45deg); }
+
+  /* --- LEYENDA 14 --- */
+  .leyenda-section { background: var(--verde-med); padding: 28px 24px; }
+  .leyenda-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--oro-light);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .leyenda-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .alergeno-badge {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,151,58,0.28);
+    border-radius: 6px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  .alergeno-badge .icon { font-size: 1.2rem; }
+  .alergeno-badge .label { font-size: 0.68rem; font-weight: 600; color: var(--crema); letter-spacing: 0.07em; text-transform: uppercase; }
+
+  /* --- SECCIÓN TABLA --- */
+  .seccion-wrap { padding: 32px 28px 28px; }
+  .seccion-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding-bottom: 9px; border-bottom: 2px solid var(--oro); }
+  .seccion-icon { font-size: 1.5rem; }
+  .seccion-titulo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--verde); }
+
+  /* --- TABLA --- */
+  .tabla-alergenos { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 12px rgba(26,58,42,0.07); }
+  .tabla-alergenos thead tr { background: var(--verde); color: var(--crema); }
+  .tabla-alergenos thead th {
+    padding: 10px 6px; font-size: 0.58rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1); line-height: 1.3;
+  }
+  .tabla-alergenos thead th:first-child { text-align: left; padding-left: 14px; min-width: 160px; }
+  .tabla-alergenos tbody tr { border-bottom: 1px solid var(--crema-dark); }
+  .tabla-alergenos tbody tr:last-child { border-bottom: none; }
+  .tabla-alergenos tbody tr:nth-child(even) { background: #faf8f4; }
+  .tabla-alergenos tbody td { padding: 10px 6px; text-align: center; font-size: 0.83rem; border-right: 1px solid var(--crema-dark); vertical-align: middle; }
+  .tabla-alergenos tbody td:first-child { text-align: left; padding-left: 14px; font-weight: 600; font-size: 0.86rem; color: var(--verde); border-right: 2px solid var(--crema-dark); }
+  .tabla-alergenos tbody td:last-child { border-right: none; }
+
+  .si    { color: var(--rojo); font-size: 1.15rem; font-weight: 700; }
+  .puede { color: var(--oro);  font-size: 1.05rem; font-weight: 700; }
+  .no    { color: #c0c0c0; font-size: 0.9rem; }
+  .sub-nota { font-size: 0.68rem; color: var(--texto-light); font-style: italic; font-weight: 400; display: block; margin-top: 1px; }
+
+  /* --- LEYENDA INDICADORES --- */
+  .ind-leyenda { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px; font-size: 0.76rem; color: var(--texto-light); }
+  .ind-item { display: flex; align-items: center; gap: 5px; }
+
+  /* --- NOTA LEGAL --- */
+  .nota-legal {
+    background: var(--verde);
+    color: rgba(245,240,232,0.82);
+    padding: 20px 28px;
+    font-size: 0.74rem;
+    line-height: 1.75;
+    text-align: center;
+    margin-top: 28px;
+    border-radius: 8px;
+  }
+  .nota-legal strong { color: var(--oro-light); }
+
+  /* --- BOTON --- */
+  .btn-imprimir {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--verde); color: var(--crema);
+    border: 2px solid var(--oro);
+    padding: 13px 26px;
+    font-family: 'Raleway', sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    transition: all 0.2s; z-index: 100;
+  }
+  .btn-imprimir:hover { background: var(--oro); color: var(--verde); }
+
+  /* ===================== IMPRESIÓN ===================== */
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+
+    body {
+      background: white;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .no-print { display: none !important; }
+
+    /* Cada .pagina = 1 página A4 exacta */
+    .pagina {
+      width: 297mm;
+      min-height: 210mm;
+      max-width: 297mm;
+      margin: 0;
+      box-shadow: none;
+      border-radius: 0;
+      page-break-after: always;
+      page-break-inside: avoid;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+    }
+    .pagina:last-child { page-break-after: avoid; }
+
+    /* Portada centrada verticalmente */
+    .pagina-portada { justify-content: center; }
+    .portada { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 60px 50px; }
+    .leyenda-section { padding: 24px 30px; }
+
+    /* Secciones con padding A4 */
+    .seccion-wrap { padding: 28px 30px 28px; flex: 1; }
+
+    /* Evitar corte dentro de filas */
+    .tabla-alergenos tbody tr { page-break-inside: avoid; }
+    .seccion-header { page-break-after: avoid; }
+
+    /* Ocultar sombras y bordes decorativos en print */
+    .tabla-alergenos { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== PÁGINA 1: PORTADA ========== -->
+<div class="pagina pagina-portada">
+  <div class="portada">
+    <div class="portada-inner">
+      <div class="aztec-border"><div class="aztec-line"></div><div class="aztec-diamond"></div><div class="aztec-line"></div></div>
+      <h1>BOTANERO AZTECA</h1>
+      <h2>Valdebebas · Madrid</h2>
+      <div class="aztec-border"><div class="aztec-line"></div><div class="aztec-diamond"></div><div class="aztec-line"></div></div>
+      <div class="portada-sub">Carta de Alérgenos — Reglamento (UE) 1169/2011</div>
+    </div>
+  </div>
+  <div class="leyenda-section">
+    <div class="leyenda-title">Los 14 alérgenos de declaración obligatoria</div>
+    <div class="leyenda-grid">
+      <div class="alergeno-badge"><span class="icon">🌾</span><span class="label">Gluten</span></div>
+      <div class="alergeno-badge"><span class="icon">🦐</span><span class="label">Crustáceos</span></div>
+      <div class="alergeno-badge"><span class="icon">🥚</span><span class="label">Huevo</span></div>
+      <div class="alergeno-badge"><span class="icon">🐟</span><span class="label">Pescado</span></div>
+      <div class="alergeno-badge"><span class="icon">🥜</span><span class="label">Cacahuetes</span></div>
+      <div class="alergeno-badge"><span class="icon">🫘</span><span class="label">Soja</span></div>
+      <div class="alergeno-badge"><span class="icon">🥛</span><span class="label">Lácteos</span></div>
+      <div class="alergeno-badge"><span class="icon">🌰</span><span class="label">Frutos de cáscara</span></div>
+      <div class="alergeno-badge"><span class="icon">🌿</span><span class="label">Apio</span></div>
+      <div class="alergeno-badge"><span class="icon">🌱</span><span class="label">Mostaza</span></div>
+      <div class="alergeno-badge"><span class="icon">🌻</span><span class="label">Sésamo</span></div>
+      <div class="alergeno-badge"><span class="icon">🍷</span><span class="label">Sulfitos</span></div>
+      <div class="alergeno-badge"><span class="icon">🐚</span><span class="label">Moluscos</span></div>
+      <div class="alergeno-badge"><span class="icon">🟣</span><span class="label">Altramuces</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PÁGINA 2: ENTRANTES ========== -->
+<div class="pagina">
+  <div class="seccion-wrap">
+    <div class="seccion-header">
+      <span class="seccion-icon">🌮</span>
+      <span class="seccion-titulo">Entrantes</span>
+    </div>
+    <table class="tabla-alergenos">
+      <thead>
+        <tr>
+          <th>Plato</th>
+          <th>🌾<br>Gluten</th><th>🥚<br>Huevo</th><th>🥛<br>Lácteos</th>
+          <th>🐟<br>Pescado</th><th>🦐<br>Marisco</th><th>🫘<br>Soja</th>
+          <th>🌱<br>Mostaza</th><th>🌿<br>Apio</th><th>🌰<br>Fr. Cáscara</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Nachos</td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Papas especiales / Tequeños / Tenders / Sampler / Ración de papas</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Alitas Barbacoa</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Alitas Hot</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Alitas Miel Mostaza</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Molcajete</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Molcajete con Torresnos</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Choriqueso</td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+      </tbody>
+    </table>
+    <div class="ind-leyenda">
+      <div class="ind-item"><span class="si" style="font-size:1rem">●</span> Contiene</div>
+      <div class="ind-item"><span class="puede" style="font-size:0.9rem">◑</span> Puede contener (trazas)</div>
+      <div class="ind-item"><span class="no">—</span> No contiene</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PÁGINA 3: GUISOS ========== -->
+<div class="pagina">
+  <div class="seccion-wrap">
+    <div class="seccion-header">
+      <span class="seccion-icon">🍲</span>
+      <span class="seccion-titulo">Guisos</span>
+    </div>
+    <table class="tabla-alergenos">
+      <thead>
+        <tr>
+          <th>Plato</th>
+          <th>🌾<br>Gluten</th><th>🥚<br>Huevo</th><th>🥛<br>Lácteos</th>
+          <th>🐟<br>Pescado</th><th>🦐<br>Marisco</th><th>🫘<br>Soja</th>
+          <th>🌱<br>Mostaza</th><th>🌿<br>Apio</th><th>🌰<br>Fr. Cáscara</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Molletes / Jamón / Bacon</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td></tr>
+        <tr><td>Alambre de Pollo / Res</td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Birria</td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Campechano</td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Carnitas</td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Cochinita Pibil</td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Papas con Chorizo<span class="sub-nota">Libre de alérgenos</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Pastor en Cazuela</td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Pollo en Chipotle</td><td><span class="puede">◑</span></td><td><span class="puede">◑</span></td><td><span class="si">●</span></td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="puede">◑</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Tinga de Pollo<span class="sub-nota">Libre de alérgenos</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Rajas con Crema</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+      </tbody>
+    </table>
+    <div class="ind-leyenda">
+      <div class="ind-item"><span class="si" style="font-size:1rem">●</span> Contiene</div>
+      <div class="ind-item"><span class="puede" style="font-size:0.9rem">◑</span> Puede contener (trazas)</div>
+      <div class="ind-item"><span class="no">—</span> No contiene</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PÁGINA 4: PRINCIPALES ========== -->
+<div class="pagina">
+  <div class="seccion-wrap">
+    <div class="seccion-header">
+      <span class="seccion-icon">🌯</span>
+      <span class="seccion-titulo">Principales</span>
+    </div>
+    <table class="tabla-alergenos">
+      <thead>
+        <tr>
+          <th>Plato</th>
+          <th>🌾<br>Gluten</th><th>🥚<br>Huevo</th><th>🥛<br>Lácteos</th>
+          <th>🐟<br>Pescado</th><th>🦐<br>Marisco</th><th>🫘<br>Soja</th>
+          <th>🌱<br>Mostaza</th><th>🌿<br>Apio</th><th>🌰<br>Fr. Cáscara</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Flautas Pollo / Res</td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Quesabirria</td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Enchiladas</td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Chilaquiles</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Quesadillas<span class="sub-nota">+ alérgenos del guiso elegido</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Secreto Azteca</td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Gobernador</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Torta<span class="sub-nota">+ alérgenos del guiso elegido</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Burrito<span class="sub-nota">+ alérgenos del guiso elegido</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+      </tbody>
+    </table>
+    <div class="ind-leyenda">
+      <div class="ind-item"><span class="si" style="font-size:1rem">●</span> Contiene</div>
+      <div class="ind-item"><span class="puede" style="font-size:0.9rem">◑</span> Puede contener (trazas)</div>
+      <div class="ind-item"><span class="no">—</span> No contiene</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PÁGINA 5: POSTRES ========== -->
+<div class="pagina">
+  <div class="seccion-wrap">
+    <div class="seccion-header">
+      <span class="seccion-icon">🍮</span>
+      <span class="seccion-titulo">Postres</span>
+    </div>
+    <table class="tabla-alergenos">
+      <thead>
+        <tr>
+          <th>Plato</th>
+          <th>🌾<br>Gluten</th><th>🥚<br>Huevo</th><th>🥛<br>Lácteos</th>
+          <th>🐟<br>Pescado</th><th>🦐<br>Marisco</th><th>🫘<br>Soja</th>
+          <th>🌱<br>Mostaza</th><th>🥜<br>Cacahuetes</th><th>🌰<br>Fr. Cáscara</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Tarta 3 Leches</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Tarta de Queso</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Pan de Elote</td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Coulant</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td></tr>
+        <tr><td>Helado Vainilla / Chocolate</td><td><span class="si">●</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="si">●</span></td></tr>
+        <tr><td>Helado Dulce de Leche</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+        <tr><td>Arroz con Leche</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="si">●</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+      </tbody>
+    </table>
+    <div class="ind-leyenda">
+      <div class="ind-item"><span class="si" style="font-size:1rem">●</span> Contiene</div>
+      <div class="ind-item"><span class="puede" style="font-size:0.9rem">◑</span> Puede contener (trazas)</div>
+      <div class="ind-item"><span class="no">—</span> No contiene</div>
+    </div>
+    <div class="nota-legal">
+      <strong>Información importante sobre alérgenos</strong><br>
+      Esta carta ha sido elaborada conforme al <strong>Reglamento (UE) nº 1169/2011</strong> sobre información alimentaria.
+      Aunque ponemos el máximo cuidado en evitar la contaminación cruzada, nuestros platos se elaboran en cocinas
+      donde se trabaja con los 14 alérgenos de declaración obligatoria. Si usted padece una alergia o intolerancia
+      alimentaria grave, informe a nuestro personal antes de realizar su pedido.
+    </div>
+  </div>
+</div>
+
+<button class="btn-imprimir no-print" onclick="window.print()">🖨 Imprimir / PDF</button>
+
+</body>
+</html>
